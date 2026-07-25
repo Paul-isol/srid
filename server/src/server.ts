@@ -3,6 +3,7 @@ import express, { type Response, type Request } from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 import authRouter from "./routes/authRoutes.js";
+import cookieParser from "cookie-parser";
 
 async function main() {
   const app = express();
@@ -11,6 +12,7 @@ async function main() {
     origin: "localhost:5173",
   }));
   app.use(express.json());
+  app.use(cookieParser());
 
   await connectDB();
 

@@ -100,3 +100,34 @@ export async function loginUser(req: Request, res: Response) {
         });
     }
 }
+
+export async function getMe(req: Request, res: Response) {
+  try {
+    if (!req.user) {
+      res.status(404).json({ message: "user not found" });
+      return;
+    }
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      res.status(404).json({ message: "user not found" });
+      return;
+    }
+    res.status(200).json({ user });
+  } catch (err) {
+    res.status(500).json({ message: "failed to fetch user data" });
+  }
+}
+
+export async function logout(req: Request, res: Response) {
+  try {
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: "strict"
+    });
+    res.status(200).json({ message: "successfully logged out" });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to log out" });
+  }
+}

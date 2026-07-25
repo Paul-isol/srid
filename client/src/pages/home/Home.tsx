@@ -1,4 +1,3 @@
-import { ArrowUp, Check, Plus } from "lucide-react";
 import Hero from "./Hero";
 import WhatWeDo from "./WhatWeDo";
 import Connect from "./Connect";
@@ -9,7 +8,7 @@ export default function Home() {
   return (
     <div className="bg-[#09090b] text-white min-h-screen font-sans selection:bg-white selection:text-black">
       {/* ------------------- 1. HERO SECTION ------------------- */}
-      
+
       <Hero />
       {/* ------------------- 2. WHAT WE DO SECTION ------------------- */}
       <WhatWeDo />
