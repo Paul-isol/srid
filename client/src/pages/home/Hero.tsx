@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 
 export default function Hero() {
   return (
@@ -18,7 +19,11 @@ export default function Hero() {
               Drive revenue, leads, customer satisfaction. Our chatbots optimise towards your metrics.
             </p>
             <div className="pt-2">
-              <Button className="bg-white text-black hover:bg-neutral-200 font-medium px-8 py-6 rounded-sm text-base transition-transform active:scale-95 shadow-lg cursor-pointer">
+            <Button className="bg-white text-black hover:bg-neutral-200 font-medium px-8 py-6 rounded-sm text-base transition-transform active:scale-95 shadow-lg cursor-pointer"
+              onClick={() => toast.add({
+                type: "success",
+                description: "Successfully clicked"
+              })}>
                 Get started
               </Button>
             </div>
@@ -30,7 +35,7 @@ export default function Hero() {
               {/* Layered Isometric Rings & Spheres */}
               <div className="absolute inset-0 rounded-full border border-neutral-800/80 animate-[spin_40s_linear_infinite]" />
               <div className="absolute inset-6 rounded-full border border-dashed border-neutral-700/50 animate-[spin_25s_linear_infinite_reverse]" />
-              
+
               {/* Central Glowing Sphere */}
               <div className="relative w-36 h-36 rounded-full bg-gradient-to-tr from-white via-neutral-200 to-neutral-500 shadow-[0_0_80px_rgba(255,255,255,0.45)] flex items-center justify-center z-20">
                 <div className="w-full h-full rounded-full bg-white/20 backdrop-blur-xs border border-white/50" />
