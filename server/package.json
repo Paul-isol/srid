@@ -5,7 +5,7 @@
   "main": "server.ts",
   "scripts": {
     "start": "tsx watch ./src/server.ts",
-    "dev": "nodemon ./src/server.ts"
+    "dev": "tsx watch ./src/server.ts"
   },
   "keywords": [],
   "author": "",

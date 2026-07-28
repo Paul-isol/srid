@@ -10,6 +10,5 @@ export async function connectDB() {
     console.log(`Database connected: ${connection.connection.host}`);
   } catch (err) {
     console.error(`Database connection failed: ${err}`);
-    process.exit(1);
   }
 }
